@@ -12,7 +12,10 @@
         pkgs = nixpkgs.legacyPackages.${system};
       in {
         default = pkgs.mkShell {
-          packages = [ pkgs.odin ];
+          packages = [
+            pkgs.odin
+            (pkgs.python3.withPackages (ps: [ ps.advent-of-code-data ]))
+          ];
         };
       });
   };
